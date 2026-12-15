@@ -1,3 +1,7 @@
 Staff: ikhe (Staff-109) | Member: Desi Saputri (MG-01) | Layanan: Bayar Harga
 Staff: Ikhe Efilianti (STF-001) | Member: Desi Saputri (MG-01) | Layanan: Pelayanan Gym
 Staff: Yana Aprita (STF-002) | Member: Desi Saputri (MG-01) | Layanan: Bayar uang
+Staff: Novita Sari (STF-003) | Member: Desi Saputri (MG-01) | Layanan: Gym ruang VIP
+Staff: Novita Sari (STF-003) | Member: Desi Saputri (MG-01) | Layanan: Gym Ruang VIP
+Staff: Novita Sari (STF-003) | Member: Desi Saputri (MG-01) | Layanan: Gym ruang VIP
+Staff: Yana Aprita (STF-002) | Member: Desi Saputri (MG-01) | Layanan: Latihan Harian
