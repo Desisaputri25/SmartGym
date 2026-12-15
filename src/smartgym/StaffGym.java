@@ -1,12 +1,17 @@
 package smartgym;
 
-public class StaffGym {
+import java.io.Serializable;
+
+public class StaffGym implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String idStaff;
     private String nama;
+    private String jabatan;
 
-    public StaffGym(String idStaff, String nama) {
+    public StaffGym(String idStaff, String nama, String jabatan) {
         this.idStaff = idStaff;
         this.nama = nama;
+        this.jabatan = jabatan;
     }
 
     public String getIdStaff() {
@@ -17,7 +22,11 @@ public class StaffGym {
         return nama;
     }
 
-    public void infoStaff() {
-        System.out.println("- ID: " + idStaff + " | Nama: " + nama);
+    public String getJabatan() {
+        return jabatan;
+    }
+
+    public void tampilkanInfoStaff() {
+        System.out.println("ID Staff: " + idStaff + " | Nama: " + nama + " | Jabatan: " + jabatan);
     }
 }

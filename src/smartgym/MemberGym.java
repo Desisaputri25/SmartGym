@@ -1,11 +1,14 @@
 package smartgym;
 
-public abstract class MemberGym {
+import java.io.Serializable;
+
+public abstract class MemberGym implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String idMember;
     private String nama;
     private double biayaBulanan;
 
-    // Variable static untuk counter total objek
+    // Variable static untuk counter total objek (tidak ikut di-serialize otomatis)
     public static int totalMember = 0;
 
     // Constructor
@@ -36,7 +39,7 @@ public abstract class MemberGym {
     public void setNama(String nama) {
         if (nama != null && !nama.trim().isEmpty()) {
             this.nama = nama;
-    } else{
+        } else{
             this.nama = "Tanpa Nama";
         }
     }

@@ -1,6 +1,9 @@
 package smartgym;
 
-public class RuangLatihan {
+import java.io.Serializable;
+
+public class RuangLatihan implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String namaRuang;
     private int kapasitas;
 

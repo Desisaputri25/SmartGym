@@ -1,5 +1,6 @@
 package smartgym;
 
+import java.io.File;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -8,6 +9,7 @@ public class SmartGym {
     public static void simulasiLatihan(MemberGym member) {
         System.out.println("\n=== SIMULASI FASILITAS ===");
         member.tampilkanInfo();
+        System.out.println();
         member.cetakAturanFasilitas();
         if (member instanceof DapatLocker) {
             ((DapatLocker) member).klaimLocker();
@@ -23,18 +25,23 @@ public class SmartGym {
         PusatSmartGym gym = new PusatSmartGym(namaCabang);
         gym.bukaCabang();
 
-        gym.tambahMember(new MemberReguler("MG-01", "Desi Saputri", 200000, 101));
-        gym.tambahMember(new MemberReguler("MG-02", "Suci Widia Ningsih", 200000, 102));
-        gym.tambahMember(new MemberVIP("MG-03", "Ayu Wardani", 500000, "Coach Rafli"));
-        gym.tambahMember(new MemberVIP("MG-04", "Muhammad Ramadani", 500000, "Coach Miftah"));
-        gym.tambahMember(new MemberPelajar("MG-05", "Rian Pratama", 150000, "KTP-501"));
+        File fileData = new File("data_smartgym.dat");
+        if (fileData.exists()) {
+            gym.muatDataDariFile();
+        } else {
+            gym.tambahMember(new MemberReguler("MG-01", "Desi Saputri", 200000, 101));
+            gym.tambahMember(new MemberReguler("MG-02", "Suci Widia Ningsih", 200000, 102));
+            gym.tambahMember(new MemberVIP("MG-03", "Ayu Wardani", 500000, "Coach Rafli"));
+            gym.tambahMember(new MemberVIP("MG-04", "Muhammad Ramadani", 500000, "Coach Miftah"));
+            gym.tambahMember(new MemberPelajar("MG-05", "Rian Pratama", 150000, "KTP-501"));
 
-        gym.tambahStaff(new StaffGym("STF-001", "Ikhe Efilianti"));
-        gym.tambahStaff(new StaffGym("STF-002", "Yana Aprita"));
-        gym.tambahStaff(new StaffGym("STF-003", "Novita Sari"));
+            gym.tambahStaff(new StaffGym("STF-001", "Ikhe Efilianti", "Resepsionis"));
+            gym.tambahStaff(new StaffGym("STF-002", "Yana Aprita", "Admin"));
+            gym.tambahStaff(new StaffGym("STF-003", "Novita Sari", "Kasir"));
+        }
 
         int pilihan = -1;
-        while (pilihan != 8) {
+        while (pilihan != 9) {
             System.out.println("\n--- MENU UTAMA ---");
             System.out.println("1. Tambah Member");
             System.out.println("2. Lihat Member");
@@ -43,8 +50,9 @@ public class SmartGym {
             System.out.println("5. Hitung Bayar");
             System.out.println("6. Simulasi Fasilitas");
             System.out.println("7. Transaksi Layanan");
-            System.out.println("8. Keluar");
-            System.out.print("Pilih (1-8): ");
+            System.out.println("8. Baca File Log Transaksi");
+            System.out.println("9. Simpan & Keluar");
+            System.out.print("Pilih (1-9): ");
 
             try {
                 pilihan = scanner.nextInt();
@@ -123,7 +131,9 @@ public class SmartGym {
                         String idStaff = scanner.nextLine();
                         System.out.print("Nama Staff: ");
                         String namaStaff = scanner.nextLine();
-                        gym.tambahStaff(new StaffGym(idStaff, namaStaff));
+                        System.out.print("Jabatan Staff: ");
+                        String jabatanStaff = scanner.nextLine();
+                        gym.tambahStaff(new StaffGym(idStaff, namaStaff, jabatanStaff));
                     } else if (pilStaff == 2) {
                         System.out.print("Masukkan ID Staff: ");
                         gym.cariStaff(scanner.nextLine());
@@ -181,8 +191,12 @@ public class SmartGym {
                         System.out.println("Data staff atau member tidak valid.");
                     }
                 }
-                case 8 -> System.out.println("Terima kasih telah menggunakan " + namaCabang + "!");
-                default -> System.out.println("Pilihan menu harus antara 1 sampai 8.");
+                case 8 -> gym.bacaLogTransaksi();
+                case 9 -> {
+                    gym.simpanDataKeFile();
+                    System.out.println("Terima kasih telah menggunakan " + namaCabang + "!");
+                }
+                default -> System.out.println("Pilihan menu harus antara 1 sampai 9.");
             }
         }
 
