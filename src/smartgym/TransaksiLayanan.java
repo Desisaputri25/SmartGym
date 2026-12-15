@@ -19,7 +19,7 @@ public class TransaksiLayanan {
                     + " | Layanan: " + layanan + "\n";
             pipaTulis.write(barisLog);
             pipaTulis.close();
-            System.out.println("-> Log transaksi tersimpan ke log_transaksi_gym.txt");
+            System.out.println("Log transaksi tersimpan ke log_transaksi_gym.txt");
         } catch (IOException e) {
             System.out.println("Peringatan: Gagal menulis log transaksi ke file. " + e.getMessage());
         }

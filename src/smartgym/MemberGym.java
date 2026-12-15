@@ -8,7 +8,6 @@ public abstract class MemberGym implements Serializable {
     private String nama;
     private double biayaBulanan;
 
-    // Variable static untuk counter total objek (tidak ikut di-serialize otomatis)
     public static int totalMember = 0;
 
     // Constructor
