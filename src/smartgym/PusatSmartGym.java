@@ -154,7 +154,7 @@ public class PusatSmartGym {
             System.out.println("Gagal memuat data: " + e.getMessage());
         }
     }
-
+    
     public void bacaLogTransaksi() {
         System.out.println("\n--- Riwayat Log Transaksi SmartGym ---");
         try {

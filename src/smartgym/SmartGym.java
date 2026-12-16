@@ -18,7 +18,7 @@ public class SmartGym {
             ((DapatPersonalTrainer) member).jadwalkanTrainer();
         }
     }
-
+    
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         String namaCabang = "SmartGym Unila";

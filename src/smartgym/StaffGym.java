@@ -13,7 +13,7 @@ public class StaffGym implements Serializable {
         this.nama = nama;
         this.jabatan = jabatan;
     }
-
+    
     public String getIdStaff() {
         return idStaff;
     }

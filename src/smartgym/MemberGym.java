@@ -17,7 +17,7 @@ public abstract class MemberGym implements Serializable {
         setBiayaBulanan(biayaBulanan); 
         totalMember++;
     }
-
+    
     // Getter dan Setter dengan validasi
     public String getIdMember() {
         return idMember;

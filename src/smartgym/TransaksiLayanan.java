@@ -11,7 +11,7 @@ public class TransaksiLayanan {
         System.out.println("Layanan: " + layanan);
         System.out.println("Status : Berhasil dicatat");
         System.out.println("=================================");
-
+        
         try {
             FileWriter pipaTulis = new FileWriter("log_transaksi_gym.txt", true);
             String barisLog = "Staff: " + staff.getNama() + " (" + staff.getIdStaff() + ")"
