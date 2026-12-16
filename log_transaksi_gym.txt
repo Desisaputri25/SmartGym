@@ -5,3 +5,9 @@ Staff: Novita Sari (STF-003) | Member: Desi Saputri (MG-01) | Layanan: Gym ruang
 Staff: Novita Sari (STF-003) | Member: Desi Saputri (MG-01) | Layanan: Gym Ruang VIP
 Staff: Novita Sari (STF-003) | Member: Desi Saputri (MG-01) | Layanan: Gym ruang VIP
 Staff: Yana Aprita (STF-002) | Member: Desi Saputri (MG-01) | Layanan: Latihan Harian
+Staff: Ikhe Efilianti (STF-001) | Member: Desi Saputri (MG-01) | Layanan: Sewa Loker
+Staff: Yana Aprita (STF-002) | Member: Ayu Wardani (MG-03) | Layanan: Sewa Loker
+Staff: Yana Aprita (STF-002) | Member: Desi Saputri (MG-01) | Layanan: Sewa Loket
+Staff: Yana Aprita (STF-002) | Member: Desi Saputri (MG-01) | Layanan: Sewa Loket
+Staff: Yana Aprita (STF-002) | Member: Desi Saputri (MG-01) | Layanan: sewa loker
+Staff: Yana Aprita (STF-002) | Member: Desi Saputri (MG-01) | Layanan: sewa loker
