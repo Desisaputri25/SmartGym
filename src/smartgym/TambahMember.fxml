@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+
+<GridPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+          fx:controller="smartgym.TambahMemberController"
+          hgap="12" vgap="8"
+          style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6;">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <Label style="-fx-font-weight: bold;" text="ID Member:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+    <TextField fx:id="inputId" promptText="cth: MG-09" prefWidth="170" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <Label style="-fx-font-weight: bold;" text="Nama Member:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+    <TextField fx:id="inputNama" promptText="Nama Member (tekan Enter untuk cari)" prefWidth="240" onKeyPressed="#handleEnterNama" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+    <Label style="-fx-font-weight: bold;" text="Tipe Member:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+    <ComboBox fx:id="pilihTipe" prefWidth="170" onAction="#handleTipe" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label style="-fx-font-weight: bold;" text="Keterangan:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+    <TextField fx:id="inputKeterangan" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+    <Label style="-fx-font-weight: bold;" text="Biaya/Bulan:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+    <TextField fx:id="inputBiaya" promptText="cth: 250000" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <Label style="-fx-font-weight: bold;" text="Tanggal Daftar:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+    <DatePicker fx:id="inputTanggal" promptText="Pilih tanggal" prefWidth="240" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+    <Label style="-fx-font-weight: bold;" text="Catatan:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+    <TextArea fx:id="inputCatatan" promptText="Catatan (opsional)" prefRowCount="2" prefColumnCount="20" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3"/>
+
+    <CheckBox fx:id="cekSetuju" text="Data member sudah benar" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.columnSpan="2"/>
+    <HBox spacing="10" GridPane.columnIndex="3" GridPane.rowIndex="4">
+        <Button fx:id="tombolTambah" text="Tambah Member" onAction="#handleTambah" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Button text="Bersihkan" onAction="#handleBersihkan" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+</GridPane>

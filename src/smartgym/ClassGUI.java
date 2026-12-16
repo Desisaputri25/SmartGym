@@ -1,19 +1,23 @@
 package smartgym;
 
 import java.io.File;
+import java.io.IOException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
@@ -91,88 +95,43 @@ public class ClassGUI extends Application {
         bagianAtas.setStyle("-fx-background-color: #1e3a8a; -fx-background-radius: 8;");
         BorderPane.setMargin(bagianAtas, new Insets(0, 0, 12, 0));
 
-        TextField inputId = new TextField();
-        inputId.setPromptText("ID Member (cth: M01)");
-        inputId.setPrefWidth(170);
+        // Form tambah member dimuat dari TambahMember.fxml
+        GridPane formGrid;
+        TambahMemberController formController;
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("TambahMember.fxml"));
+            formGrid = loader.load();
+            formController = loader.getController();
+        } catch (IOException | IllegalStateException ex) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Form gagal dimuat");
+            alert.setContentText("Pastikan TambahMember.fxml ada di package smartgym.\n" + ex.getMessage());
+            alert.showAndWait();
+            return;
+        }
+        formController.hubungkan(pusatGym, info -> {
+            segarkanPilihan();
+            tampilkanDaftarMember(info);
+        }, this::prosesCariNama);
 
-        TextField inputNama = new TextField();
-        inputNama.setPromptText("Nama Member (tekan Enter untuk cari)");
-        inputNama.setPrefWidth(240);
-
-        ComboBox<String> pilihTipe = new ComboBox<>();
-        pilihTipe.getItems().addAll("Reguler", "VIP", "Pelajar");
-        pilihTipe.setValue("Reguler");
-        pilihTipe.setPrefWidth(170);
-
-        TextField inputKeterangan = new TextField();
-        inputKeterangan.setPromptText("No Loker (angka, cth: 12)");
-        inputKeterangan.setPrefWidth(240);
-
-        TextField inputBiaya = new TextField();
-        inputBiaya.setPromptText("Biaya/Bulan (cth: 250000)");
-        inputBiaya.setPrefWidth(170);
-
-        pilihTipe.setOnAction(e -> {
-            String tipeDipilih = pilihTipe.getValue();
-            if ("VIP".equals(tipeDipilih)) {
-                inputKeterangan.setPromptText("Nama Trainer (opsional)");
-            } else if ("Pelajar".equals(tipeDipilih)) {
-                inputKeterangan.setPromptText("No Kartu Pelajar (opsional)");
-            } else {
-                inputKeterangan.setPromptText("No Loker (angka, cth: 12)");
-            }
-        });
-
-        // Layout GridPane untuk form input
-        GridPane formGrid = new GridPane();
-        formGrid.setHgap(12);
-        formGrid.setVgap(10);
-        formGrid.setPadding(new Insets(12));
-        formGrid.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6;");
-
-        Label labelId = new Label("ID Member:");
-        Label labelNama = new Label("Nama Member:");
-        Label labelTipe = new Label("Tipe Member:");
-        Label labelKet = new Label("Keterangan:");
-        labelId.setStyle("-fx-font-weight: bold;");
-        labelNama.setStyle("-fx-font-weight: bold;");
-        labelTipe.setStyle("-fx-font-weight: bold;");
-        labelKet.setStyle("-fx-font-weight: bold;");
-
-        formGrid.add(labelId, 0, 0);
-        formGrid.add(inputId, 1, 0);
-        formGrid.add(labelNama, 2, 0);
-        formGrid.add(inputNama, 3, 0);
-        formGrid.add(labelTipe, 0, 1);
-        formGrid.add(pilihTipe, 1, 1);
-        formGrid.add(labelKet, 2, 1);
-        formGrid.add(inputKeterangan, 3, 1);
-
-        Label labelBiaya = new Label("Biaya/Bulan:");
-        labelBiaya.setStyle("-fx-font-weight: bold;");
-        formGrid.add(labelBiaya, 0, 2);
-        formGrid.add(inputBiaya, 1, 2);
-
-        Button tombolTambah = new Button("Tambah Member");
         Button tombolLihat = new Button("Lihat Semua Member");
         Button tombolCari = new Button("Cari Nama");
         Button tombolSimpan = new Button("Simpan Data (.dat)");
         Button tombolLog = new Button("Baca Log (.txt)");
 
-        pasangEfekHover(tombolTambah);
         pasangEfekHover(tombolLihat);
         pasangEfekHover(tombolCari);
         pasangEfekHover(tombolSimpan);
         pasangEfekHover(tombolLog);
 
         // Warna tombol
-        pasangEfekHover(tombolTambah, "#2563eb");
         pasangEfekHover(tombolLihat, "#2563eb");
         pasangEfekHover(tombolCari, "#2563eb");
         pasangEfekHover(tombolSimpan, "#2563eb");
         pasangEfekHover(tombolLog, "#2563eb");
 
-        HBox barisTombol = new HBox(10, tombolTambah, tombolLihat, tombolCari, tombolSimpan, tombolLog);
+        HBox barisTombol = new HBox(10, tombolLihat, tombolCari, tombolSimpan, tombolLog);
         barisTombol.setAlignment(Pos.CENTER_LEFT);
         barisTombol.setPadding(new Insets(10, 0, 4, 0));
 
@@ -228,11 +187,14 @@ public class ClassGUI extends Application {
 
         BorderPane rootUtama = new BorderPane();
         rootUtama.setTop(bagianAtas);
-        rootUtama.setCenter(kotakTengahUtama);
+        ScrollPane gulir = new ScrollPane(kotakTengahUtama);
+        gulir.setFitToWidth(true);
+        gulir.setStyle("-fx-background-color: transparent; -fx-background: #eef2f7;");
+        rootUtama.setCenter(gulir);
         rootUtama.setPadding(new Insets(16));
         rootUtama.setStyle("-fx-background-color: #eef2f7;");
 
-        sceneUtama = new Scene(rootUtama, 800, 650);
+        sceneUtama = new Scene(rootUtama, 820, 700);
 
         tombolMasuk.setOnAction(e -> {
             // Cek kode dan password sebelum masuk ke halaman utama
@@ -287,82 +249,9 @@ public class ClassGUI extends Application {
 
         tombolKembali.setOnAction(e -> primaryStage.setScene(sceneAwal));
 
-        tombolTambah.setOnAction(e -> {
-            String id = inputId.getText().trim();
-            String nama = inputNama.getText().trim();
-            String tipe = pilihTipe.getValue();
-            String ket = inputKeterangan.getText().trim();
-
-            if (id.isEmpty() || nama.isEmpty()) {
-                areaOutput.setText("ID Member dan Nama Member wajib diisi.");
-                return;
-            }
-
-            // Cegah ID member kembar
-            for (MemberGym m : pusatGym.daftarMember) {
-                if (m.getIdMember().equalsIgnoreCase(id)) {
-                    areaOutput.setText("ID Member \"" + id + "\" sudah dipakai. Gunakan ID lain.");
-                    return;
-                }
-            }
-
-            // Biaya wajib diisi manual oleh pengguna
-            double biaya;
-            String teksBiaya = inputBiaya.getText().trim();
-            if (teksBiaya.isEmpty()) {
-                areaOutput.setText("Biaya/Bulan wajib diisi (cth: 250000).");
-                return;
-            } else {
-                try {
-                    biaya = Double.parseDouble(teksBiaya);
-                } catch (NumberFormatException ex) {
-                    areaOutput.setText("Biaya/Bulan harus berupa angka (cth: 250000).");
-                    return;
-                }
-                if (biaya <= 0) {
-                    areaOutput.setText("Biaya/Bulan harus lebih dari 0.");
-                    return;
-                }
-            }
-
-            MemberGym anggotaBaru;
-            if ("VIP".equals(tipe)) {
-                anggotaBaru = new MemberVIP(id, nama, biaya, ket);
-            } else if ("Pelajar".equals(tipe)) {
-                anggotaBaru = new MemberPelajar(id, nama, biaya, ket);
-            } else {
-                if (ket.isEmpty()) {
-                    areaOutput.setText("No Loker wajib diisi untuk Member Reguler.");
-                    return;
-                }
-                int noLoker;
-                try {
-                    noLoker = Integer.parseInt(ket);
-                } catch (NumberFormatException ex) {
-                    areaOutput.setText("No Loker untuk Member Reguler harus berupa angka.");
-                    return;
-                }
-                anggotaBaru = new MemberReguler(id, nama, biaya, noLoker);
-            }
-
-            pusatGym.tambahMember(anggotaBaru);
-            segarkanPilihan();
-            inputBiaya.clear();
-            inputId.clear();
-            inputNama.clear();
-            inputKeterangan.clear();
-            tampilkanDaftarMember("Member \"" + nama + "\" (" + tipe + ") berhasil ditambahkan.");
-        });
-
         tombolLihat.setOnAction(e -> tampilkanDaftarMember("Daftar member saat ini:"));
 
-        tombolCari.setOnAction(e -> prosesCariNama(inputNama.getText().trim()));
-
-        inputNama.setOnKeyPressed(e -> {
-            if (e.getCode() == KeyCode.ENTER) {
-                prosesCariNama(inputNama.getText().trim());
-            }
-        });
+        tombolCari.setOnAction(e -> prosesCariNama(formController.getNamaDiketik()));
 
         tombolCariBiaya.setOnAction(e -> prosesCariBiaya(inputBatasBiaya.getText().trim()));
 
@@ -385,7 +274,7 @@ public class ClassGUI extends Application {
         primaryStage.setMinWidth(680);
         primaryStage.setMinHeight(620);
         primaryStage.setX(180);
-        primaryStage.setY(60);
+        primaryStage.setY(20);
         primaryStage.setScene(sceneAwal);
 
         // Simpan otomatis saat jendela ditutup
