@@ -45,7 +45,6 @@ public class DashboardController {
     @FXML private TextField inputLayanan;
     @FXML private TextField inputBatasBiaya;
     @FXML private TextArea areaOutput;
-    /** Controller form tambah member, disuntikkan otomatis dari fx:include id="formTambah". */
     @FXML private TambahMemberController formTambahController;
 
     private PusatSmartGym pusatGym;
