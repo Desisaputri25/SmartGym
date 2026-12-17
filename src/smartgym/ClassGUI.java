@@ -1,479 +1,118 @@
 package smartgym;
 
-import java.io.File;
 import java.io.IOException;
-import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Scanner;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
+import smartgym.controller.DashboardController;
+import smartgym.controller.LoginController;
+import smartgym.model.PusatSmartGym;
+import smartgym.view.DialogHelper;
 
 public class ClassGUI extends Application {
 
-    private static final String KODE_LOGIN = "admin";
-    private static final String PASSWORD_LOGIN = "25122006";
+    private static final String NAMA_CABANG = "SmartGym Way Kanan";
+    private static final String JUDUL_APLIKASI = "SmartGym - Aplikasi Manajemen Member";
+    private static final String FXML_LOGIN = "/fxml/LoginView.fxml";
+    private static final String FXML_DASHBOARD = "/fxml/DashboardView.fxml";
+    private static final double LEBAR_LOGIN = 720;
+    private static final double TINGGI_LOGIN = 480;
+    private static final double LEBAR_DASHBOARD = 820;
+    private static final double TINGGI_DASHBOARD = 700;
+    private static final double LEBAR_MIN = 680;
+    private static final double TINGGI_MIN = 620;
+    private static final double POSISI_X = 180;
+    private static final double POSISI_Y = 20;
 
     private PusatSmartGym pusatGym;
-    private TextArea areaOutput;
-    private Scene sceneAwal;
-    private Scene sceneUtama;
-    private ComboBox<String> pilihStaff;
-    private ComboBox<String> pilihMember;
-    private TextField inputLayanan;
 
     @Override
     public void start(Stage primaryStage) {
-        pusatGym = new PusatSmartGym("SmartGym Way Kanan");
-        pusatGym.muatDataDariFile();
+        pusatGym = new PusatSmartGym(NAMA_CABANG);
+        siapkanData();
 
-        // SCENE 1: HALAMAN AWAL
-        Label judulAwal = new Label("SmartGym - Aplikasi Manajemen Member");
-        judulAwal.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
-
-        judulAwal.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;");
-
-        // Kolom login: kode dan password
-        TextField inputKode = new TextField();
-        inputKode.setPromptText("Kode (username)");
-        inputKode.setMaxWidth(280);
-
-        PasswordField inputPassword = new PasswordField();
-        inputPassword.setPromptText("Password");
-        inputPassword.setMaxWidth(280);
-
-        Label pesanLogin = new Label("");
-        pesanLogin.setStyle("-fx-text-fill: #dc2626; -fx-font-weight: bold;");
-
-        Button tombolMasuk = new Button("Masuk ke Aplikasi");
-        pasangEfekHover(tombolMasuk);
-        pasangEfekHover(tombolMasuk, "#2563eb");
-
-        VBox kotakTengahAwal = new VBox(12, judulAwal, inputKode, inputPassword, pesanLogin, tombolMasuk);
-        kotakTengahAwal.setAlignment(Pos.CENTER);
-        kotakTengahAwal.setPadding(new Insets(28));
-        kotakTengahAwal.setMaxWidth(460);
-        kotakTengahAwal.setMaxHeight(Region.USE_PREF_SIZE);
-        kotakTengahAwal.setStyle("-fx-background-color: white; -fx-background-radius: 12;");
-
-        BorderPane rootAwal = new BorderPane();
-        rootAwal.setCenter(kotakTengahAwal);
-        rootAwal.setStyle("-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e3a8a);");
-        sceneAwal = new Scene(rootAwal, 720, 480);
-
-        //SCENE 2: HALAMAN UTAMA
-        Label judulUtama = new Label("SmartGym - Aplikasi Manajemen Member");
-        judulUtama.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;");
-
-        Button tombolKembali = new Button("Kembali ke Awal");
-        pasangEfekHover(tombolKembali);
-        pasangEfekHover(tombolKembali, "#3b82f6");
-
-        BorderPane bagianAtas = new BorderPane();
-        bagianAtas.setLeft(judulUtama);
-        bagianAtas.setRight(tombolKembali);
-        bagianAtas.setPadding(new Insets(10, 14, 10, 14));
-        bagianAtas.setStyle("-fx-background-color: #1e3a8a; -fx-background-radius: 8;");
-        BorderPane.setMargin(bagianAtas, new Insets(0, 0, 12, 0));
-
-        // Form tambah member dimuat dari TambahMember.fxml
-        GridPane formGrid;
-        TambahMemberController formController;
+        Scene sceneLogin;
+        Scene sceneDashboard;
+        LoginController loginController;
+        DashboardController dashboardController;
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("TambahMember.fxml"));
-            formGrid = loader.load();
-            formController = loader.getController();
+            FXMLLoader loaderLogin = new FXMLLoader(getClass().getResource(FXML_LOGIN));
+            Parent rootLogin = loaderLogin.load();
+            loginController = loaderLogin.getController();
+
+            FXMLLoader loaderDashboard = new FXMLLoader(getClass().getResource(FXML_DASHBOARD));
+            Parent rootDashboard = loaderDashboard.load();
+            dashboardController = loaderDashboard.getController();
+
+            sceneLogin = new Scene(rootLogin, LEBAR_LOGIN, TINGGI_LOGIN);
+            sceneDashboard = new Scene(rootDashboard, LEBAR_DASHBOARD, TINGGI_DASHBOARD);
         } catch (IOException | IllegalStateException ex) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Form gagal dimuat");
-            alert.setContentText("Pastikan TambahMember.fxml ada di package smartgym.\n" + ex.getMessage());
-            alert.showAndWait();
+            DialogHelper.tampilkanAlert(Alert.AlertType.ERROR, "Halaman Gagal Dimuat",
+                    "Pastikan LoginView.fxml, DashboardView.fxml, dan TambahMember.fxml ada di "
+                    + "src/main/resources/fxml.\n" + ex.getMessage());
             return;
         }
-        formController.hubungkan(pusatGym, info -> {
-            segarkanPilihan();
-            tampilkanDaftarMember(info);
-        }, this::prosesCariNama);
 
-        Button tombolLihat = new Button("Lihat Semua Member");
-        Button tombolCari = new Button("Cari Nama");
-        Button tombolSimpan = new Button("Simpan Data (.dat)");
-        Button tombolLog = new Button("Baca Log (.txt)");
-
-        pasangEfekHover(tombolLihat);
-        pasangEfekHover(tombolCari);
-        pasangEfekHover(tombolSimpan);
-        pasangEfekHover(tombolLog);
-
-        // Warna tombol
-        pasangEfekHover(tombolLihat, "#2563eb");
-        pasangEfekHover(tombolCari, "#2563eb");
-        pasangEfekHover(tombolSimpan, "#2563eb");
-        pasangEfekHover(tombolLog, "#2563eb");
-
-        HBox barisTombol = new HBox(10, tombolLihat, tombolCari, tombolSimpan, tombolLog);
-        barisTombol.setAlignment(Pos.CENTER_LEFT);
-        barisTombol.setPadding(new Insets(10, 0, 4, 0));
-
-        //BAGIAN CARI BERDASARKAN BIAYA
-        Label labelCariBiaya = new Label("Cari Biaya (maks):");
-        labelCariBiaya.setStyle("-fx-font-weight: bold;");
-
-        TextField inputBatasBiaya = new TextField();
-        inputBatasBiaya.setPromptText("Batas biaya (cth: 200000, Enter untuk cari)");
-        inputBatasBiaya.setPrefWidth(300);
-
-        Button tombolCariBiaya = new Button("Cari Biaya");
-        pasangEfekHover(tombolCariBiaya);
-        pasangEfekHover(tombolCariBiaya, "#2563eb");
-
-        HBox barisCariBiaya = new HBox(10, labelCariBiaya, inputBatasBiaya, tombolCariBiaya);
-        barisCariBiaya.setAlignment(Pos.CENTER_LEFT);
-        barisCariBiaya.setPadding(new Insets(0, 0, 8, 0));
-
-        //BAGIAN TRANSAKSI LAYANAN
-        Label labelTransaksi = new Label("Transaksi Layanan:");
-        labelTransaksi.setStyle("-fx-font-weight: bold;");
-
-        pilihStaff = new ComboBox<>();
-        pilihStaff.setPromptText("Pilih Staff");
-        pilihStaff.setPrefWidth(210);
-
-        pilihMember = new ComboBox<>();
-        pilihMember.setPromptText("Pilih Member");
-        pilihMember.setPrefWidth(230);
-
-        inputLayanan = new TextField();
-        inputLayanan.setPromptText("Jenis layanan (cth: Sewa Loker)");
-        inputLayanan.setPrefWidth(190);
-
-        Button tombolTransaksi = new Button("Catat Transaksi");
-        pasangEfekHover(tombolTransaksi);
-        pasangEfekHover(tombolTransaksi, "#2563eb");
-
-        HBox barisTransaksi = new HBox(10, pilihStaff, pilihMember, inputLayanan, tombolTransaksi);
-        barisTransaksi.setAlignment(Pos.CENTER_LEFT);
-
-        Label labelOutput = new Label("Informasi & Daftar Data:");
-        labelOutput.setStyle("-fx-font-weight: bold;");
-
-        areaOutput = new TextArea();
-        areaOutput.setEditable(false);
-        areaOutput.setPrefHeight(220);
-        areaOutput.setStyle("-fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px;");
-
-        VBox kotakTengahUtama = new VBox(6, formGrid, barisTombol, barisCariBiaya,
-                labelTransaksi, barisTransaksi, labelOutput, areaOutput);
-
-        BorderPane rootUtama = new BorderPane();
-        rootUtama.setTop(bagianAtas);
-        ScrollPane gulir = new ScrollPane(kotakTengahUtama);
-        gulir.setFitToWidth(true);
-        gulir.setStyle("-fx-background-color: transparent; -fx-background: #eef2f7;");
-        rootUtama.setCenter(gulir);
-        rootUtama.setPadding(new Insets(16));
-        rootUtama.setStyle("-fx-background-color: #eef2f7;");
-
-        sceneUtama = new Scene(rootUtama, 820, 700);
-
-        tombolMasuk.setOnAction(e -> {
-            // Cek kode dan password sebelum masuk ke halaman utama
-            if (!KODE_LOGIN.equals(inputKode.getText().trim())
-                    || !PASSWORD_LOGIN.equals(inputPassword.getText())) {
-                pesanLogin.setText("Kode atau password salah. Coba lagi.");
-                inputPassword.clear();
-                return;
-            }
-            pesanLogin.setText("");
-            inputKode.clear();
-            inputPassword.clear();
-            primaryStage.setScene(sceneUtama);
-            segarkanPilihan();
-            tampilkanDaftarMember("Masuk ke halaman manajemen member.");
+        // Dependency Injection: Model dan aksi navigasi disuntikkan ke Controller
+        final Scene halamanLogin = sceneLogin;
+        final Scene halamanUtama = sceneDashboard;
+        final DashboardController dashboard = dashboardController;
+        dashboard.initData(pusatGym, () -> primaryStage.setScene(halamanLogin));
+        loginController.initData(() -> {
+            primaryStage.setScene(halamanUtama);
+            dashboard.saatMasuk();
         });
 
-        // KeyEvent: tekan Enter di kolom password sama dengan klik Masuk
-        inputPassword.setOnKeyPressed(e -> {
-            if (e.getCode() == KeyCode.ENTER) {
-                tombolMasuk.fire();
-            }
-        });
-
-        tombolTransaksi.setOnAction(e -> {
-            int idxStaff = pilihStaff.getSelectionModel().getSelectedIndex();
-            int idxMember = pilihMember.getSelectionModel().getSelectedIndex();
-            String layanan = inputLayanan.getText().trim();
-
-            if (idxStaff < 0 || idxMember < 0 || layanan.isEmpty()) {
-                areaOutput.setText("Pilih Staff, pilih Member, dan isi Jenis Layanan terlebih dahulu.");
-                return;
-            }
-
-            String idStaff = pilihStaff.getValue().split(" - ")[0];
-            StaffGym staff = pusatGym.dataStaff.get(idStaff);
-            MemberGym member = pusatGym.daftarMember.get(idxMember);
-
-            if (staff == null) {
-                areaOutput.setText("Data staff tidak ditemukan.");
-                return;
-            }
-
-            //TransaksiLayanan menggunakan teks (otomatis)
-            TransaksiLayanan.proses(staff, member, layanan);
-            inputLayanan.clear();
-            areaOutput.setText("Transaksi berhasil dicatat ke log_transaksi_gym.txt\n\n"
-                    + "Staff   : " + staff.getNama() + " (" + staff.getIdStaff() + ")\n"
-                    + "Member  : " + member.getNama() + " (" + member.getIdMember() + ")\n"
-                    + "Layanan : " + layanan);
-        });
-
-        tombolKembali.setOnAction(e -> primaryStage.setScene(sceneAwal));
-
-        tombolLihat.setOnAction(e -> tampilkanDaftarMember("Daftar member saat ini:"));
-
-        tombolCari.setOnAction(e -> prosesCariNama(formController.getNamaDiketik()));
-
-        tombolCariBiaya.setOnAction(e -> prosesCariBiaya(inputBatasBiaya.getText().trim()));
-
-        inputBatasBiaya.setOnKeyPressed(e -> {
-            if (e.getCode() == KeyCode.ENTER) {
-                prosesCariBiaya(inputBatasBiaya.getText().trim());
-            }
-        });
-
-        tombolSimpan.setOnAction(e -> {
-            pusatGym.simpanDataKeFile();
-            areaOutput.setText("Data member & staff berhasil disimpan ke data_smartgym.dat.");
-        });
-
-        tombolLog.setOnAction(e -> tampilkanLogTransaksi());
-
-        tampilkanDaftarMember("Data awal berhasil dimuat.");
-
-        primaryStage.setTitle("SmartGym - Aplikasi Manajemen Member");
-        primaryStage.setMinWidth(680);
-        primaryStage.setMinHeight(620);
-        primaryStage.setX(180);
-        primaryStage.setY(20);
-        primaryStage.setScene(sceneAwal);
+        // Shortcut Ctrl+S menyimpan data
+        halamanUtama.getAccelerators().put(
+                new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN), dashboard::simpanData);
 
         // Simpan otomatis saat jendela ditutup
-        primaryStage.setOnCloseRequest(e -> pusatGym.simpanDataKeFile());
+        primaryStage.setOnCloseRequest(e -> simpanSaatTutup());
 
+        primaryStage.setTitle(JUDUL_APLIKASI);
+        primaryStage.setMinWidth(LEBAR_MIN);
+        primaryStage.setMinHeight(TINGGI_MIN);
+        primaryStage.setX(POSISI_X);
+        primaryStage.setY(POSISI_Y);
+        primaryStage.setScene(halamanLogin);
         primaryStage.show();
     }
 
-    private void segarkanPilihan() {
-        pilihStaff.getItems().clear();
-        for (StaffGym s : pusatGym.dataStaff.values()) {
-            pilihStaff.getItems().add(s.getIdStaff() + " - " + s.getNama() + " (" + s.getJabatan() + ")");
-        }
-
-        pilihMember.getItems().clear();
-        for (int i = 0; i < pusatGym.daftarMember.size(); i++) {
-            MemberGym m = pusatGym.daftarMember.get(i);
-            pilihMember.getItems().add((i + 1) + ". " + m.getNama() + " (" + m.getIdMember() + ")");
-        }
-    }
-
-    private void pasangEfekHover(Button tombol) {
-        tombol.setStyle("-fx-cursor: hand;");
-        tombol.setOnMouseEntered(e -> tombol.setStyle("-fx-cursor: hand; -fx-opacity: 0.85;"));
-        tombol.setOnMouseExited(e -> tombol.setStyle("-fx-cursor: hand; -fx-opacity: 1.0;"));
-    }
-    
-    private void pasangEfekHover(Button tombol, String warna) {
-        String dasar = "-fx-background-color: " + warna + "; -fx-text-fill: white; "
-                + "-fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;";
-        tombol.setStyle(dasar + " -fx-opacity: 1.0;");
-        tombol.setOnMouseEntered(e -> tombol.setStyle(dasar + " -fx-opacity: 0.85;"));
-        tombol.setOnMouseExited(e -> tombol.setStyle(dasar + " -fx-opacity: 1.0;"));
-    }
-
-    private void prosesCariNama(String namaCari) {
-        if (namaCari.isEmpty()) {
-            areaOutput.setText("Ketik Nama Member di kolom Nama terlebih dahulu untuk mencari.");
-            return;
-        }
+    private void siapkanData() {
         try {
-            pusatGym.cariMember(namaCari);
-            StringBuilder hasil = new StringBuilder("Hasil pencarian \"" + namaCari + "\":\n\n");
-            for (MemberGym m : pusatGym.daftarMember) {
-                if (m.getNama().equalsIgnoreCase(namaCari)) {
-                    hasil.append("ID: ").append(m.getIdMember())
-                         .append(" | Nama: ").append(m.getNama())
-                         .append(" | Biaya/Bulan: ").append(formatRupiah(m.getBiayaBulanan()))
-                         .append("\n");
-                }
-            }
-            areaOutput.setText(hasil.toString());
-        } catch (AnggotaTidakDitemukanException ex) {
-            areaOutput.setText(ex.getMessage());
+            pusatGym.muatDataDariFile();
+        } catch (IOException | ClassNotFoundException ex) {
+            String cadangan = cadangkanBerkasLama();
+            DialogHelper.tampilkanAlert(Alert.AlertType.ERROR, "Data Lama Tidak Dapat Dibaca",
+                    "Berkas " + PusatSmartGym.FILE_DATA + " gagal dimuat: " + ex.getMessage()
+                    + "\n\nAplikasi dimulai dengan data kosong."
+                    + (cadangan == null ? "" : "\nBerkas lama disimpan sebagai: " + cadangan));
         }
+        pusatGym.isiStaffContohJikaKosong();
     }
 
-    private void prosesCariBiaya(String teksBatas) {
-        if (teksBatas.isEmpty()) {
-            areaOutput.setText("Ketik batas biaya di kolom Cari Biaya terlebih dahulu (cth: 200000).");
-            return;
-        }
-
-        String bersih = teksBatas.replace("Rp", "").replace("rp", "").replace(".", "").trim();
-
-        double batas;
+    private String cadangkanBerkasLama() {
         try {
-            batas = Double.parseDouble(bersih);
-        } catch (NumberFormatException ex) {
-            areaOutput.setText("Batas biaya harus berupa angka (cth: 200000).");
-            return;
-        }
-        if (batas <= 0) {
-            areaOutput.setText("Batas biaya harus lebih dari 0.");
-            return;
-        }
-
-        StringBuilder hasil = new StringBuilder("Member dengan biaya/bulan sampai "
-                + formatRupiah(batas) + ":\n\n");
-        int jumlah = 0;
-        for (MemberGym m : pusatGym.daftarMember) {
-            if (m.getBiayaBulanan() <= batas) {
-                jumlah++;
-                hasil.append(jumlah).append(". ID: ").append(m.getIdMember())
-                     .append(" | Nama: ").append(m.getNama())
-                     .append(" | Biaya/Bulan: ").append(formatRupiah(m.getBiayaBulanan()))
-                     .append("\n");
-            }
-        }
-
-        if (jumlah == 0) {
-            areaOutput.setText("Tidak ada member dengan biaya/bulan sampai " + formatRupiah(batas) + ".");
-        } else {
-            hasil.append("\nDitemukan ").append(jumlah).append(" member.");
-            areaOutput.setText(hasil.toString());
+            return pusatGym.cadangkanBerkasData();
+        } catch (IOException ex) {
+            return null;
         }
     }
 
-    private void tampilkanDaftarMember(String pesanStatus) {
-        StringBuilder teks = new StringBuilder(pesanStatus + "\n\n");
-        if (pusatGym.daftarMember.isEmpty()) {
-            teks.append("Belum ada data member.");
-        } else {
-            int wId = 2;
-            int wNama = 4;
-            int wBiaya = 11;
-            for (MemberGym m : pusatGym.daftarMember) {
-                wId = Math.max(wId, m.getIdMember().length());
-                wNama = Math.max(wNama, m.getNama().length());
-                wBiaya = Math.max(wBiaya, formatRupiah(m.getBiayaBulanan()).length());
-            }
-            String format = "%-4s%-9s%-" + wId + "s  %-" + wNama + "s  %" + wBiaya + "s  %s\n";
-
-            String header = String.format(format, "No", "Tipe", "ID", "Nama", "Biaya/Bulan", "Keterangan");
-            teks.append(header);
-            teks.append("-".repeat(header.length() + 14)).append("\n");
-
-            for (int i = 0; i < pusatGym.daftarMember.size(); i++) {
-                MemberGym m = pusatGym.daftarMember.get(i);
-                String jenis = "Member";
-                String ket = "-";
-                if (m instanceof MemberReguler) {
-                    jenis = "Reguler";
-                    ket = "No Loker: " + ((MemberReguler) m).getNoLoker();
-                } else if (m instanceof MemberVIP) {
-                    jenis = "VIP";
-                    ket = "Trainer: " + ((MemberVIP) m).getNamaTrainer();
-                } else if (m instanceof MemberPelajar) {
-                    jenis = "Pelajar";
-                    ket = "Kartu Pelajar: " + ((MemberPelajar) m).getNomorKartuPelajar();
-                }
-                teks.append(String.format(format, (i + 1) + ".", jenis, m.getIdMember(),
-                        m.getNama(), formatRupiah(m.getBiayaBulanan()), ket));
-            }
-            teks.append("\nTotal: ").append(pusatGym.daftarMember.size()).append(" member");
+    private void simpanSaatTutup() {
+        try {
+            pusatGym.simpanDataKeFile();
+        } catch (IOException ex) {
+            DialogHelper.tampilkanAlert(Alert.AlertType.ERROR, "Gagal Menyimpan Data",
+                    "Data tidak tersimpan saat aplikasi ditutup: " + ex.getMessage());
         }
-        areaOutput.setText(teks.toString());
-    }
-
-    private void tampilkanLogTransaksi() {
-        File fileLog = new File("log_transaksi_gym.txt");
-        if (!fileLog.exists()) {
-            areaOutput.setText("Belum ada log transaksi tersimpan (log_transaksi_gym.txt belum ditemukan).");
-            return;
-        }
-        StringBuilder sb = new StringBuilder("--- Riwayat Log Transaksi SmartGym ---\n\n");
-        List<String[]> baris = new ArrayList<>();
-        List<String> lainnya = new ArrayList<>();
-        try (Scanner pembaca = new Scanner(fileLog)) {
-            while (pembaca.hasNextLine()) {
-                String line = pembaca.nextLine().trim();
-                if (line.isEmpty()) {
-                    continue;
-                }
-                
-                String[] bagian = line.split(" \\| ");
-                if (bagian.length == 3 && bagian[0].startsWith("Staff: ")
-                        && bagian[1].startsWith("Member: ") && bagian[2].startsWith("Layanan: ")) {
-                    baris.add(new String[]{bagian[0].substring(7), bagian[1].substring(8), bagian[2].substring(9)});
-                } else {
-                    lainnya.add(line);
-                }
-            }
-
-            if (baris.isEmpty() && lainnya.isEmpty()) {
-                sb.append("Log masih kosong.");
-            } else {
-                int wStaff = 5;
-                int wMember = 6;
-                int wLayanan = 7;
-                for (String[] b : baris) {
-                    wStaff = Math.max(wStaff, b[0].length());
-                    wMember = Math.max(wMember, b[1].length());
-                    wLayanan = Math.max(wLayanan, b[2].length());
-                }
-                String format = "%-4s%-" + wStaff + "s  %-" + wMember + "s  %s\n";
-
-                if (!baris.isEmpty()) {
-                    sb.append(String.format(format, "No", "Staff", "Member", "Layanan"));
-                    sb.append("-".repeat(4 + wStaff + 2 + wMember + 2 + wLayanan)).append("\n");
-                    for (int i = 0; i < baris.size(); i++) {
-                        String[] b = baris.get(i);
-                        sb.append(String.format(format, (i + 1) + ".", b[0], b[1], b[2]));
-                    }
-                    sb.append("\nTotal: ").append(baris.size()).append(" transaksi\n");
-                }
-                for (String sisa : lainnya) {
-                    sb.append("\n").append(sisa);
-                }
-            }
-            areaOutput.setText(sb.toString());
-        } catch (Exception ex) {
-            areaOutput.setText("Gagal membaca file log: " + ex.getMessage());
-        }
-    }
-
-    private String formatRupiah(double nominal) {
-        NumberFormat nf = NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
-        return nf.format(nominal);
     }
 
     public static void main(String[] args) {

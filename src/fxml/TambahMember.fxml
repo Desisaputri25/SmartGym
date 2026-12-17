@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 
 <GridPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-          fx:controller="smartgym.TambahMemberController"
+          fx:controller="smartgym.controller.TambahMemberController"
           hgap="12" vgap="8"
           style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6;">
     <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
@@ -37,7 +37,7 @@
 
     <CheckBox fx:id="cekSetuju" text="Data member sudah benar" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.columnSpan="2"/>
     <HBox spacing="10" GridPane.columnIndex="3" GridPane.rowIndex="4">
-        <Button fx:id="tombolTambah" text="Tambah Member" onAction="#handleTambah" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Button text="Tambah Member" onAction="#handleTambah" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
         <Button text="Bersihkan" onAction="#handleBersihkan" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
     </HBox>
 </GridPane>
